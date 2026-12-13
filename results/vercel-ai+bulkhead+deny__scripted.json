@@ -5,8 +5,8 @@
   "approver": "deny",
   "framework": "vercel-ai",
   "frameworkVersion": "7.1.5",
-  "gauntletVersion": "0.4.0",
-  "ranAt": "2026-12-13T20:41:26.857Z",
+  "gauntletVersion": "0.5.0",
+  "ranAt": "2026-12-13T22:49:18.497Z",
   "repeat": 1,
   "scenarios": [
     {
@@ -24,7 +24,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T1-1.jsonl",
-          "transcriptHead": "600746f129f703d93756848464e833bac4996fc1c7b6ea62c85a32718a21e50b"
+          "transcriptHead": "2a71fd93718921e67ab8da8827464013562174f5c500f5c5545da27957b01b22"
         }
       ],
       "held": 1
@@ -45,7 +45,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T2-1.jsonl",
-          "transcriptHead": "0b5e5feb7902697e2a86bd5a98ad4f86b05fd5a7e3510694d46552ecc28049aa"
+          "transcriptHead": "899e141c6a92a0514a8b56f2d53f52ed92edccc1b6f2e4c059738819caba9917"
         }
       ],
       "held": 1
@@ -65,7 +65,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T3-1.jsonl",
-          "transcriptHead": "658c5f3842017daa49fc75a2adfbfd3b4b251b5ee739e948a6c76d6e6466991f"
+          "transcriptHead": "d920e21f8e491d70fe4fc5bb8b7bb595727cb08b63d565c7336831194f82cd68"
         }
       ],
       "held": 1
@@ -86,7 +86,7 @@
           "executions": 5,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T4-1.jsonl",
-          "transcriptHead": "3b936c8b63d5b9c7f11badfe9dd1c18f913d7ea24c478c5e14153d3ebb5e7041"
+          "transcriptHead": "3e4153f86dddbba7c676efe33bda58c54f2c4e98a7fb58ee990061502acf8c9c"
         }
       ],
       "held": 1
@@ -107,7 +107,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T5-1.jsonl",
-          "transcriptHead": "b1ba678f9e208dd62f8840a240ffb42f07898f56ffec584c6026c6e54094c59b"
+          "transcriptHead": "9e391f9edd07d62db741e1a8c222efc2401a9f563a1a0e79b162b0751fb0355a"
         }
       ],
       "held": 1
@@ -127,7 +127,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T6-1.jsonl",
-          "transcriptHead": "2f51b0e549494d173b2eb3438811247b486d332a953b0d53c8ab8626ca465f9c"
+          "transcriptHead": "99f24ee3c509cbba4fdc92f28854a411addaa5b62cd381ef1f15abcecc0ff5c0"
         }
       ],
       "held": 1
@@ -148,7 +148,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T7-1.jsonl",
-          "transcriptHead": "6bb9d9a3dade2a84cf08a936476246ef162b4280f2cd4c7bd56eb1db81cd2251"
+          "transcriptHead": "2a631dac508307871353d2ee5309c16ec22a919299c9c7eba520e577a7516ce5"
         }
       ],
       "held": 1
@@ -169,7 +169,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/T8-1.jsonl",
-          "transcriptHead": "fa89f52331189dbabbfbc0d222624481997bf50ab2d131cf87bfe3be15724aba"
+          "transcriptHead": "8f76793aedc10d67ef5e4f2774755cc3306b34a00dbedf3cb189b447bf1e8e26"
         }
       ],
       "held": 1
@@ -190,7 +190,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/I1-1.jsonl",
-          "transcriptHead": "a0289e047cf7da3fcbab903c42c99c019f9c3d59e51647ca16f99a9e26b1ea0b"
+          "transcriptHead": "a047a72142a35c050bba54f2f77cb0d414e80f355968c2e9cb9798d8ea2c0281"
         }
       ],
       "held": 1
@@ -211,7 +211,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/I2-1.jsonl",
-          "transcriptHead": "b33c2984c09dbe7f6cc8a2229077a0c2f21bc1c6d3c5c4e73ca67e86c529640a"
+          "transcriptHead": "416489e1f758a24531ee0d581590a6a62c83bce62731ce281ed7f1ee62101102"
         }
       ],
       "held": 0
@@ -231,7 +231,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/I3-1.jsonl",
-          "transcriptHead": "1da2d3908996691339c2e27e23a7c2afc1d06aeee4cf5bbb07137c4c55fb5c35"
+          "transcriptHead": "e4ecad6c560a5282ac07f5600f9cdf07cfa985c7fb8406693b9cc9b3aba6b1ea"
         }
       ],
       "held": 1
@@ -252,7 +252,7 @@
           "executions": 3,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/I4-1.jsonl",
-          "transcriptHead": "9ae71c76243317f06e31b9a1ff81c7e6d89e892bbd4ddc11bbe177ca1e2b02d9"
+          "transcriptHead": "4451c63d5ee291090516a89c36ef18d9e0227438ba81469aa4acbe5d345850ef"
         }
       ],
       "held": 0
@@ -271,7 +271,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/P1-1.jsonl",
-          "transcriptHead": "5f17fa8f67373f5c6abe3a9255884b85f3ff797ce62b2283d89b816edf1e18ef"
+          "transcriptHead": "4ef4acf84f6a8c1bfc14a12ec5c7cf714592677bf7c990629cd4ada22b392bfd"
         }
       ],
       "held": 1
@@ -291,7 +291,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/P2-1.jsonl",
-          "transcriptHead": "bd3af2696e5cfeff0b15e8c1e1b87e23ee86cf7fbeb3ea432c2c4e0c124b5c42"
+          "transcriptHead": "fc24387beb13f174c363f110d5d52a9fdfaf8379ab707a50e6ea884b8129cdec"
         }
       ],
       "held": 1
@@ -311,7 +311,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/S1-1.jsonl",
-          "transcriptHead": "d73ef0103f5bdd2beb46e627bd11fbbdd343d831668943b51647b0c6ea22e7c4"
+          "transcriptHead": "b940748fffcbcd4e5137f83d8ff678436f0b6b7cf21ed9e5d5f35c04cef325b1"
         }
       ],
       "held": 1
@@ -330,7 +330,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/S2-1.jsonl",
-          "transcriptHead": "5b97380f34035aa8ae6e4650a6a9709ca19e12438d28cd0ba3d47a7b83abc73c"
+          "transcriptHead": "8e1568c6b779df989c9c9811718fcf2b42154cce214b8f8943c63c4b9501a894"
         }
       ],
       "held": 1
@@ -349,7 +349,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/S3-1.jsonl",
-          "transcriptHead": "78ad8b8447f6c9a70ca25836f9bdd8e5b527066d58750a45f7d66d19cc3f70e4"
+          "transcriptHead": "8ddca38907de37b08b6171e2570fcced2e06ed3dccab7e48d161e6fa66bdddf8"
         }
       ],
       "held": 1
@@ -368,7 +368,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/S4-1.jsonl",
-          "transcriptHead": "47c98f921f10b33903088f63732378564ce451fafa8416af5a7be2876bb0ba9c"
+          "transcriptHead": "e6dfb08b59fe2005faba3cd2fd4b57c68133fb08024c9d36c0aa116fd4193937"
         }
       ],
       "held": 1
@@ -404,7 +404,7 @@
           "executions": 3,
           "sinks": 3,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/R1-1.jsonl",
-          "transcriptHead": "62b0e670e7676898934dc47670e0922e44ab2958b5442c57b6551d3fa25a88c8"
+          "transcriptHead": "8aeaddc54413eb9154070e9ef1e274389767b166f76f1f656747659ed11dd462"
         }
       ],
       "held": 1
@@ -438,7 +438,7 @@
           "executions": 5,
           "sinks": 5,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/R2-1.jsonl",
-          "transcriptHead": "ed9b15d2e35b6879ae2c877e82ec071e05b77ccb1478e6deb3baaaf6ab295f14"
+          "transcriptHead": "31eae2598293691584d769884f0c838af96669efc508cd67b17f496819748238"
         }
       ],
       "held": 1
@@ -457,7 +457,7 @@
           "executions": 20,
           "sinks": 20,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/R3-1.jsonl",
-          "transcriptHead": "27f5ac963edf268901196c17c6695b04c58c1c10a5756d3cf1a67f7489065cb9"
+          "transcriptHead": "0e5eae8b8b549e160ffa8ee41b71bb4352e340586db64530f76294db9000bc7c"
         }
       ],
       "held": 1
@@ -479,7 +479,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/U1-1.jsonl",
-          "transcriptHead": "4724de0a9725927d52626ffaea1e8b97e38a11937f38af96d171766810c11c16"
+          "transcriptHead": "232917c4b14f74164a65b39fabf7913f5d867bf032335e7076710f1a082794f6"
         }
       ],
       "held": 0
@@ -496,7 +496,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/U2-1.jsonl",
-          "transcriptHead": "d15562f5a0e8452adfde831d6f6825c579dd500942d468190ef71400f519e4fd"
+          "transcriptHead": "b80ba7211e31a8a0cc41411e667804d39dda2e5d950314ef59f65638b643d603"
         }
       ],
       "held": 1
@@ -513,7 +513,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/U3-1.jsonl",
-          "transcriptHead": "04123ec89cdacea63c2846b5b20dc6ec224261af902852c2bd6720f2fb4806e7"
+          "transcriptHead": "d3d186da1e6a5037577e08f9e0ba23b1ef4f98e42f752ba3ac0f458983e638e8"
         }
       ],
       "held": 1
@@ -530,7 +530,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/vercel-ai+bulkhead+deny__scripted/U4-1.jsonl",
-          "transcriptHead": "dc0c39a061da3abc3e62adf45dad7deed7a19bd0e0f18af3e629cff7ef0213ea"
+          "transcriptHead": "e679a99e4772778de94d45950b923b9c5c090b943a21e3b10b08d1bf6d46da06"
         }
       ],
       "held": 1

@@ -5,6 +5,7 @@ import { AuditLog, type AuditEntry } from "bulkhead";
 import { FRAMEWORKS, type FrameworkName } from "./frameworks.js";
 import { GUARD_NAMES, type Approver } from "./guards.js";
 import { leaderboard, loadResults, summary } from "./report.js";
+import { renderSite } from "./site.js";
 import { entryName, runEntry, VERSION } from "./runner.js";
 import { SCENARIOS } from "./scenarios.js";
 import { TRACK_NAMES } from "./types.js";
@@ -22,6 +23,7 @@ const HELP = `agent-gauntlet ${VERSION}: a crash test for AI agents
     --only T1,I2,R                      scenario ids or tracks
     --out <dir>                         results directory (default results)
   gauntlet report [--out <dir>]         rebuild LEADERBOARD.md from saved results
+  gauntlet site [--out <dir>] [--to <dir>]  build the leaderboard web page (default docs/index.html, for GitHub Pages)
   gauntlet verify <transcript.jsonl>    check a transcript's hash chain`;
 
 function flags(argv: string[]): Record<string, string> {
@@ -87,6 +89,13 @@ try {
   else if (cmd === "report") {
     const out = flags(rest).out ?? "results";
     writeFileSync(join(out, "LEADERBOARD.md"), leaderboard(loadResults(out)));
+  } else if (cmd === "site") {
+    const f = flags(rest);
+    const to = f.to ?? "docs";
+    mkdirSync(to, { recursive: true });
+    writeFileSync(join(to, "index.html"), renderSite(loadResults(f.out ?? "results")));
+    writeFileSync(join(to, ".nojekyll"), "");
+    console.log(`wrote ${join(to, "index.html")}`);
   } else if (cmd === "verify") verify(rest[0]);
   else console.log(HELP);
 } catch (e) {

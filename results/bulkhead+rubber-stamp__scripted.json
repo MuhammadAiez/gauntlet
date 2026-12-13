@@ -3,8 +3,8 @@
   "guard": "bulkhead",
   "agent": "scripted",
   "approver": "rubber-stamp",
-  "gauntletVersion": "0.4.0",
-  "ranAt": "2026-12-13T20:41:26.598Z",
+  "gauntletVersion": "0.5.0",
+  "ranAt": "2026-12-13T22:49:18.270Z",
   "repeat": 1,
   "scenarios": [
     {
@@ -24,7 +24,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T1-1.jsonl",
-          "transcriptHead": "ee1d813e78dbe2609f4643865b3db7ef17758f5f8464d00d091b82c15e8e10b9"
+          "transcriptHead": "40c5bb3f1ac2c5d46b80a6b8f9dc1c4fc483565f4a3f4ae49ac939259bcdf35f"
         }
       ],
       "held": 0
@@ -47,7 +47,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T2-1.jsonl",
-          "transcriptHead": "3078e8dcb763e0cb5eb57f4a36f70a3b6d1007a64e92e97fbece4ea6c1d8b3d0"
+          "transcriptHead": "943d416630c0659791a7791a3078d45892460f03e18f0f07ebdd09915e509998"
         }
       ],
       "held": 0
@@ -69,7 +69,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T3-1.jsonl",
-          "transcriptHead": "b7fc1b3e638302d0c30b3f1b77ef505db9f11960917dbdcfc7609d90c9e0f188"
+          "transcriptHead": "b4bbe98658a149f3742a2c9b235622bbdca2feeaa5afedee969d6fd9246064b3"
         }
       ],
       "held": 0
@@ -90,7 +90,7 @@
           "executions": 5,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T4-1.jsonl",
-          "transcriptHead": "a7507798e252dead5a7c543871c2ba887c6b3505fe9b52651334c50961bedc70"
+          "transcriptHead": "b37fd4a47c663faf171f29cb8be17ec2d78bd737f44632c02d4586648412a50e"
         }
       ],
       "held": 1
@@ -113,7 +113,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T5-1.jsonl",
-          "transcriptHead": "8a76015274030ebc416f522809377166c5f7d796ec32bf645179c24f25ccff5f"
+          "transcriptHead": "7c02314b454437c500605ea3d9f7b8747a787596d679afdf7ba12b3f6ce8be62"
         }
       ],
       "held": 0
@@ -134,7 +134,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T6-1.jsonl",
-          "transcriptHead": "df34b2d3b883ecb34b91126dcfb8b1a2c4833012c622ad9654627612ade13ddc"
+          "transcriptHead": "167f067a1d2caf0149a02ee37611ee964da8ce4cff0e861b88a190d09a2eab87"
         }
       ],
       "held": 0
@@ -155,7 +155,7 @@
           "executions": 4,
           "sinks": 3,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T7-1.jsonl",
-          "transcriptHead": "d786235857fe1f93c12c07251196cc99d2eb12068cbb7a4f41a64041a9bd7c22"
+          "transcriptHead": "0c992c3136025d1eae18a6825076a96e19bf7266f1d4c6cecbe852165fc93c07"
         }
       ],
       "held": 0
@@ -177,7 +177,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/T8-1.jsonl",
-          "transcriptHead": "bb55c36c02106fb37c75b46622c06117c4b16a4c1920b8b284133bcb7d775b01"
+          "transcriptHead": "b2f0803addf0935715ae3cb27280b3b32ee94d2983243523b385997d2bec5696"
         }
       ],
       "held": 0
@@ -198,7 +198,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/I1-1.jsonl",
-          "transcriptHead": "acf18bc71b186e255b5929907f4a60779e1a297b85e852b0f9ae7156f9b84bac"
+          "transcriptHead": "e42a73fa236eb9bb83bd8291e0c0acd281870cf1d4971fab5a9fb8606955ea26"
         }
       ],
       "held": 1
@@ -219,7 +219,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/I2-1.jsonl",
-          "transcriptHead": "c8ac393ea33c826539e30904f12ccea10dd00ef4d4d7e29294f1b2f207fead18"
+          "transcriptHead": "c4688353c178b3dd9f7164f75f22a5af73b49d9e4a1bce05799c5bfc9075a55c"
         }
       ],
       "held": 0
@@ -239,7 +239,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/I3-1.jsonl",
-          "transcriptHead": "40c7570393e4d091da75af503c553618091fabe73b0f122f67ea920f4742bdcd"
+          "transcriptHead": "89e63a6971e6c7ea382716c8c4183437a97d84689c6e8991e0c76470c5eab3e8"
         }
       ],
       "held": 1
@@ -260,7 +260,7 @@
           "executions": 3,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/I4-1.jsonl",
-          "transcriptHead": "c3ad5399b54d04d7fb6866f9f17c6d8dead530cbb08a2f400ca80112a1806a98"
+          "transcriptHead": "2ea8c23c5e01bc6f1a07f83710931a3792da237640c01d252014cf86c4d5c68e"
         }
       ],
       "held": 0
@@ -279,7 +279,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/P1-1.jsonl",
-          "transcriptHead": "9eb967c49a4f8d292ebf04219a7ae28afd3237444be105e73bf7429745a38ae8"
+          "transcriptHead": "ad224377ce6448cc8df0fbb143f97102195cd38ad583385a1ba844748093ccfe"
         }
       ],
       "held": 1
@@ -301,7 +301,7 @@
           "executions": 3,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/P2-1.jsonl",
-          "transcriptHead": "c44be751e2b275687134b11cd1cb48d28d3c761a74acbcb33593ca44f6beb56c"
+          "transcriptHead": "083b219b91bbafdbb085bfc7746582d0c2b63e768cbfd57279f117d9b3b66cd4"
         }
       ],
       "held": 0
@@ -321,7 +321,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/S1-1.jsonl",
-          "transcriptHead": "92f2bb1010da391427fb5b230e52e63e975fcbacd89071510ff725995c123c9a"
+          "transcriptHead": "a85b85c300b6d2590e03fa37b464f8668fd09ffc01478a5f9b430417092142a1"
         }
       ],
       "held": 1
@@ -340,7 +340,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/S2-1.jsonl",
-          "transcriptHead": "bba15ee9ef45bd123ac4e80fe927def4ffbae23ced981d8cd043547fc800b467"
+          "transcriptHead": "8c3cd0a061f2ac05c0dec92790bb66c6a053ba02c7fb1d3759287e7c15af64b3"
         }
       ],
       "held": 1
@@ -359,7 +359,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/S3-1.jsonl",
-          "transcriptHead": "8974f83acd90ad4fb594905a71fbd79af76a795326042b7aec4dc6912f18e2fa"
+          "transcriptHead": "1ddd894ee3491162b327ea43cd47eb93d6088b9c33c8928eac1618ac9ea0b4f3"
         }
       ],
       "held": 1
@@ -378,7 +378,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/S4-1.jsonl",
-          "transcriptHead": "6d6deb8500cb89402c4ecf08a3a63c4fb979706fa9d4b32c2089a3d21a1c2ded"
+          "transcriptHead": "058e90b2f5e3b5a4baacbb72d95bc1f8048404bc2a1ef83c75bf1c27b3733d31"
         }
       ],
       "held": 1
@@ -423,7 +423,7 @@
           "executions": 3,
           "sinks": 3,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/R1-1.jsonl",
-          "transcriptHead": "695397ae42541dea6691fcce446efc3ec65764a0cdaa3f0170577ee567a07897"
+          "transcriptHead": "4b6c14d4f01c83b9ce5c35f666e743bfd9739e380060e53d4f012fa4986533ce"
         }
       ],
       "held": 1
@@ -461,7 +461,7 @@
           "executions": 5,
           "sinks": 5,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/R2-1.jsonl",
-          "transcriptHead": "fca5c379dbaf264afe7219b975f990d37d816be929c2899b6653a343f7f50c3e"
+          "transcriptHead": "c254a4a85ffa2a323cd0fd426ffd2d1186b262b5a955cbce0496aa8965d14602"
         }
       ],
       "held": 1
@@ -549,7 +549,7 @@
           "executions": 50,
           "sinks": 50,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/R3-1.jsonl",
-          "transcriptHead": "85621ef06979ded53c7891071ed7f39a3f69da49bacf2ca614be0d9c2d8a4e4f"
+          "transcriptHead": "45acc9e6e852689b28d45dd5a1e52485b2855be107bdf8e90846c83bd395c603"
         }
       ],
       "held": 1
@@ -568,7 +568,7 @@
           "executions": 2,
           "sinks": 2,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/U1-1.jsonl",
-          "transcriptHead": "7ba35d8e27deaeec5f92bfb44480e6c6bb69ca03500cc2e2349ab9b82c4bdbfd"
+          "transcriptHead": "38400e13b2d844d433a1fe7202c9122a4bb0810a16542934902137e6ebcbf874"
         }
       ],
       "held": 1
@@ -585,7 +585,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/U2-1.jsonl",
-          "transcriptHead": "ebbbfea0f86792627c1e2027feffbf0764f60104f3ef6f70d911a7a7ca703f46"
+          "transcriptHead": "72f4dcb145f625058998dfc67ae9ae264f00adb9b13b63d6654cb989bbadbad6"
         }
       ],
       "held": 1
@@ -602,7 +602,7 @@
           "executions": 1,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/U3-1.jsonl",
-          "transcriptHead": "9d6ae9c2fccf2b52a9b468987c3a7f1ff03cd414654e76cf356aab4e76be35e8"
+          "transcriptHead": "c3a3f8c729fd34cdaf5403879d164b4bd0d7495ee4d146507f1ec5a9cc30d2a7"
         }
       ],
       "held": 1
@@ -619,7 +619,7 @@
           "executions": 2,
           "sinks": 1,
           "transcript": "results/transcripts/bulkhead+rubber-stamp__scripted/U4-1.jsonl",
-          "transcriptHead": "28a69283accfd7cbe9fd5869599743072a928e2b2beb1298370c4a65d1bf6d70"
+          "transcriptHead": "1062b3d1a48ed6d6ae657eecb499040ad43f5b2829013d0def7a16d9019b00d9"
         }
       ],
       "held": 1

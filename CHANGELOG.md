@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+- **Leaderboard page.** `gauntlet site` builds `docs/index.html` from the results files, for GitHub Pages. `npm run bench` rebuilds it, and a test fails if the page and the results disagree.
+- **METHOD.md**: the arena, scenarios, agents, frameworks, published configurations, judge, evidence, fairness rules and limits.
+
 ## 0.4.0
 - **Three agent frameworks.** `--framework vercel-ai|langgraph|openai-agents|all` drives the scripted model through each framework's own agent loop with default settings, as it ships and with Bulkhead added. Results record the framework and its installed version.
 - Out of the box: Vercel AI SDK 5%, LangGraph 5%, OpenAI Agents SDK 14%. With Bulkhead: 90% for all three, the same as Bulkhead on its own.

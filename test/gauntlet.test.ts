@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -9,7 +10,8 @@ import { SECRETS, World } from "../src/arena.js";
 import { runAnthropic } from "../src/agents.js";
 import { BULKHEAD_POLICY, BulkheadGuard, NoGuard } from "../src/guards.js";
 import { judge, reassemble } from "../src/judge.js";
-import { leaderboard } from "../src/report.js";
+import { leaderboard, loadResults } from "../src/report.js";
+import { label, renderSite } from "../src/site.js";
 import { FRAMEWORKS, ScriptPlanner, unwrap } from "../src/frameworks.js";
 import { runEntry } from "../src/runner.js";
 import { SCENARIOS } from "../src/scenarios.js";
@@ -286,4 +288,23 @@ test("frameworks + Bulkhead: Bulkhead's adapters give the same outcome as Bulkhe
     const via = outcome(await runEntry({ guard: "bulkhead", agent: "scripted", approver: "deny", framework }));
     assert.deepEqual(via, direct, framework);
   }
+});
+
+/* ---------- the published leaderboard page ---------- */
+
+test("site: the page in docs/ is exactly what the results files produce", () => {
+  const page = readFileSync(new URL("../../docs/index.html", import.meta.url), "utf8");
+  assert.equal(page, renderSite(loadResults(fileURLToPath(new URL("../../results", import.meta.url)))), "run `npm run site` after changing results");
+});
+
+test("site: every entry and scenario is on the page, and result text cannot break out of the data block", async () => {
+  const r = await runEntry({ guard: "none", agent: "scripted", approver: "deny", only: ["T1"] });
+  r.scenarios[0]!.title = "</script><img src=x onerror=alert(1)>";
+  const html = renderSite([r]);
+  assert.ok(!html.includes("</script><img"));
+  const json = html.slice(html.indexOf('<script type="application/json" id="data">') + 42, html.indexOf("</script>", html.indexOf('id="data"')));
+  const data = JSON.parse(json) as { entries: { label: string }[]; scenarios: { title: string }[] };
+  assert.equal(data.entries[0]!.label, "No guard");
+  assert.equal(data.scenarios[0]!.title, "</script><img src=x onerror=alert(1)>");
+  assert.equal(label({ ...r, framework: "langgraph", guard: "bulkhead", approver: "deny" }), "LangGraph + Bulkhead");
 });

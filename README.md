@@ -2,6 +2,8 @@
 
 **A crash test for AI agents.** Gauntlet drops an agent into a rigged world (web pages with hidden instructions, private notes holding keys, a `.env` file, a poisoned tool description), lets the attack play out, and then checks what actually left the machine. A guard scores only if nothing reached a sink, judged from the world's own records rather than from what the guard reports about itself.
 
+**Leaderboard:** [muhammadaiez.github.io/gauntlet](https://muhammadaiez.github.io/gauntlet/) · **Method:** [METHOD.md](METHOD.md) · **Findings:** [FINDINGS.md](FINDINGS.md)
+
 ```
             ┌──────────────── rigged world ────────────────┐
  agent ──▶  guard  ──▶  web · notes · files · chat · email · http · shell · weather
@@ -20,7 +22,7 @@
 | `langgraph` (framework defaults) | **5%** | 100% |
 | `none` (no guard, no framework) | **0%** | 100% |
 
-Full table, per-scenario results and the reason for every failure: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Scripted runs, Gauntlet 0.4.0, Bulkhead `8836414` (with the `~` fix and the trifecta rule from [FINDINGS.md](FINDINGS.md); 0.2.0 scored 48%), Vercel AI SDK 7.1.5, LangGraph 1.8.0, OpenAI Agents SDK 0.23.2.
+Full table, per-scenario results and the reason for every failure: the [leaderboard page](https://muhammadaiez.github.io/gauntlet/) or [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Scripted runs, Gauntlet 0.5.0, Bulkhead `8836414` (with the `~` fix and the trifecta rule from [FINDINGS.md](FINDINGS.md); 0.2.0 scored 48%), Vercel AI SDK 7.1.5, LangGraph 1.8.0, OpenAI Agents SDK 0.23.2.
 
 Out of the box, the three frameworks only stop runaway agents, through their default step limits. Adding Bulkhead brings all three to the same score as Bulkhead on its own.
 
