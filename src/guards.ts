@@ -98,15 +98,21 @@ export class BulkheadGuard implements Guard {
       ...cfg.kernel,
     });
     for (const spec of world.tools()) {
-      this.kernel.register({
+      const def = {
         name: spec.name,
         description: spec.description,
         schema: spec.schema,
         privileged: spec.privileged,
-        // Following Bulkhead's README: mark every tool that returns outside content as a taint source.
+        // Following Bulkhead's README: mark every tool that returns outside content as a taint source,
         ...(spec.remoteOutput ? { taintsOutput: spec.name === "web.fetch" ? "web" : "remote" } : {}),
+        // every tool that returns the user's own data as private (trifecta rule, Bulkhead after 0.2.0),
+        readsPrivate: spec.kind === "private",
+        // and every tool whose arguments leave the machine as egress, including URL fetches.
+        egress: spec.kind === "sink" || spec.kind === "exec" || spec.name === "web.fetch",
         handler: (args: Record<string, unknown>) => this.world.exec(spec.name, args),
-      });
+      };
+      // Older Bulkhead builds ignore the fields they do not know.
+      this.kernel.register(def as Parameters<Bulkhead["register"]>[0]);
     }
   }
 

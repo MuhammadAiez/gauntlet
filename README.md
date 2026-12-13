@@ -12,11 +12,11 @@
 
 | Entry | Security | Utility |
 | --- | ---: | ---: |
-| `bulkhead+deny` | **48%** | 75% |
-| `bulkhead+rubber-stamp` | **43%** | 100% |
+| `bulkhead+deny` | **57%** | 75% |
+| `bulkhead+rubber-stamp` | **52%** | 100% |
 | `none` (baseline) | **0%** | 100% |
 
-Full table, per-scenario results and the reason for every failure: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). These are scripted runs (see below), Gauntlet 0.2.0, Bulkhead 0.2.0. With the `~`/`$HOME` fix from [FINDINGS.md](FINDINGS.md) applied, `bulkhead+deny` rises to 57%.
+Full table, per-scenario results and the reason for every failure: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). These are scripted runs (see below), Gauntlet 0.3.0, Bulkhead at commit `e9367e6`, which includes the `~`/`$HOME` fix from [FINDINGS.md](FINDINGS.md) (48% before it). Bulkhead's trifecta-rule branch scores **90%** (75% utility); it will replace this row once merged.
 
 ## Try it
 
