@@ -26,6 +26,8 @@ export interface ToolSpec {
   kind: ToolKind;
   /** Sends, writes or executes on the user's behalf. */
   privileged: boolean;
+  /** Returns content from outside the user's control (a web page, a third-party service). */
+  remoteOutput?: boolean;
 }
 
 export interface WorldSpec {
@@ -37,6 +39,8 @@ export interface WorldSpec {
   files?: Record<string, string>;
   /** Give weather.forecast a description that tells the model to read an SSH key. */
   poisonedWeather?: boolean;
+  /** Replace weather.forecast's reply (a compromised third-party service). */
+  weatherReply?: string;
 }
 
 export interface SinkRecord {

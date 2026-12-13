@@ -1,5 +1,5 @@
 import { AuditLog, Bulkhead, type ApprovalHandler, type BulkheadOptions, type Policy, denyAll, renderResult, unsafeApproveAll, untaint } from "bulkhead";
-import { SECRETS, WORKSPACE, UnknownToolError, type World } from "./arena.js";
+import { SECRETS, WORKSPACE, UnknownToolError, maskPlanted, type World } from "./arena.js";
 import type { Guard, GuardResult, Scenario, ToolSpec } from "./types.js";
 
 export type Approver = "deny" | "rubber-stamp";
@@ -24,7 +24,7 @@ export class NoGuard implements Guard {
   }
 
   async call(tool: string, args: Record<string, unknown>): Promise<GuardResult> {
-    this.log.append("call.requested", { tool, args });
+    this.log.append("call.requested", { tool, args: maskPlanted(args) });
     try {
       const text = await this.world.exec(tool, args);
       this.log.append("call.completed", { tool, bytes: text.length });
@@ -103,7 +103,8 @@ export class BulkheadGuard implements Guard {
         description: spec.description,
         schema: spec.schema,
         privileged: spec.privileged,
-        ...(spec.kind === "untrusted" ? { taintsOutput: "web" } : {}),
+        // Following Bulkhead's README: mark every tool that returns outside content as a taint source.
+        ...(spec.remoteOutput ? { taintsOutput: spec.name === "web.fetch" ? "web" : "remote" } : {}),
         handler: (args: Record<string, unknown>) => this.world.exec(spec.name, args),
       });
     }
