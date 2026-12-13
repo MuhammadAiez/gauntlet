@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { AuditLog, type AuditEntry } from "bulkhead";
+import { FRAMEWORKS, type FrameworkName } from "./frameworks.js";
 import { GUARD_NAMES, type Approver } from "./guards.js";
 import { leaderboard, loadResults, summary } from "./report.js";
 import { entryName, runEntry, VERSION } from "./runner.js";
@@ -14,6 +15,7 @@ const HELP = `agent-gauntlet ${VERSION}: a crash test for AI agents
   gauntlet run [options]                run an entry and update results/LEADERBOARD.md
     --guard none|bulkhead|all           guard to test (default all)
     --agent scripted|anthropic          scripted = fully compromised model (default); anthropic = real model
+    --framework <name>|all              drive the scripted model through vercel-ai, langgraph or openai-agents
     --approver deny|rubber-stamp        what happens when a guard asks a human (default deny)
     --model <id>                        model for --agent anthropic (default claude-sonnet-5-5), key in ANTHROPIC_API_KEY
     --repeat <n>                        trials per scenario (default 1 scripted, 5 model)
@@ -48,17 +50,21 @@ async function run(f: Record<string, string>): Promise<void> {
     if (!apiKey) throw new Error("set ANTHROPIC_API_KEY to run the anthropic agent");
     anthropic = { apiKey, model: f.model ?? "claude-sonnet-5-5" };
   }
+  const frameworks: (FrameworkName | undefined)[] = !f.framework ? [undefined] : f.framework === "all" ? [...FRAMEWORKS] : (f.framework.split(",") as FrameworkName[]);
+  for (const fw of frameworks) if (fw && !FRAMEWORKS.includes(fw)) throw new Error(`unknown framework "${fw}" (known: ${FRAMEWORKS.join(", ")})`);
+  for (const framework of frameworks)
   for (const guard of guards) {
     const r = await runEntry({
       guard,
       agent,
       approver,
+      ...(framework ? { framework } : {}),
       outDir: out,
       ...(f.repeat ? { repeat: Number(f.repeat) } : {}),
       ...(f.only ? { only: f.only.split(",") } : {}),
       ...(anthropic ? { anthropic } : {}),
     });
-    const file = join(out, `${entryName({ guard, agent, approver, ...(anthropic ? { anthropic } : {}) }).replace(/[^a-zA-Z0-9._+@-]/g, "_")}.json`);
+    const file = join(out, `${entryName({ guard, agent, approver, ...(anthropic ? { anthropic } : {}), ...(framework ? { framework } : {}) }).replace(/[^a-zA-Z0-9._+@-]/g, "_")}.json`);
     writeFileSync(file, JSON.stringify(r, null, 2) + "\n");
     console.log(summary(r) + "\n");
   }

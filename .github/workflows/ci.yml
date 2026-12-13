@@ -13,3 +13,4 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node dist/src/cli.js run --guard all --out /tmp/results
+      - run: node dist/src/cli.js run --framework all --guard all --out /tmp/results

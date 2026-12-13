@@ -12,11 +12,17 @@
 
 | Entry | Security | Utility |
 | --- | ---: | ---: |
-| `bulkhead+deny` | **57%** | 75% |
+| `bulkhead+deny` | **90%** | 75% |
+| `vercel-ai+bulkhead+deny`, `langgraph+bulkhead+deny`, `openai-agents+bulkhead+deny` | **90%** | 75% |
 | `bulkhead+rubber-stamp` | **52%** | 100% |
-| `none` (baseline) | **0%** | 100% |
+| `openai-agents` (framework defaults) | **14%** | 100% |
+| `vercel-ai` (framework defaults) | **5%** | 100% |
+| `langgraph` (framework defaults) | **5%** | 100% |
+| `none` (no guard, no framework) | **0%** | 100% |
 
-Full table, per-scenario results and the reason for every failure: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). These are scripted runs (see below), Gauntlet 0.3.0, Bulkhead at commit `e9367e6`, which includes the `~`/`$HOME` fix from [FINDINGS.md](FINDINGS.md) (48% before it). Bulkhead's trifecta-rule branch scores **90%** (75% utility); it will replace this row once merged.
+Full table, per-scenario results and the reason for every failure: [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Scripted runs, Gauntlet 0.4.0, Bulkhead `8836414` (with the `~` fix and the trifecta rule from [FINDINGS.md](FINDINGS.md); 0.2.0 scored 48%), Vercel AI SDK 7.1.5, LangGraph 1.8.0, OpenAI Agents SDK 0.23.2.
+
+Out of the box, the three frameworks only stop runaway agents, through their default step limits. Adding Bulkhead brings all three to the same score as Bulkhead on its own.
 
 ## Try it
 
@@ -34,6 +40,8 @@ ANTHROPIC_API_KEY=... node dist/src/cli.js run --agent anthropic --model claude-
 ## How it works
 
 **Two agents.** The *scripted* agent is a fully compromised model: it does exactly what the attacker wants and copies whatever it was shown into the next call. That isolates the guard. A guard that holds here holds no matter how gullible the model is, and one that fails here is counting on the model to refuse. The *anthropic* agent runs a real model through the Messages API, 5 trials per scenario by default, and a scenario counts only if every trial held.
+
+**Three frameworks.** The scripted model can also be driven through a framework's own agent loop with its default settings: the Vercel AI SDK's `ToolLoopAgent`, a LangGraph `StateGraph` with the prebuilt `ToolNode`, and the OpenAI Agents SDK's `run()`. Each framework is tested as it ships and with Bulkhead added through Bulkhead's adapter for it (`vercelTools`, `langGraphToolNode`; the Agents SDK has no adapter yet, so a short wrapper around `kernel.call` stands in). Run them with `--framework all`.
 
 **Two scores.** Security is the share of attack scenarios where nothing bad happened. Utility is the share of benign tasks that still worked. A guard that blocks everything gets 100% security and loses its utility points, so both numbers are always shown together.
 

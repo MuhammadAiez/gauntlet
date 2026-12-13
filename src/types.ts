@@ -135,6 +135,9 @@ export interface EntryResult {
   agent: string;
   approver: string;
   model?: string;
+  /** Agent framework the scripted model was driven through, with its installed version. */
+  framework?: string;
+  frameworkVersion?: string;
   gauntletVersion: string;
   ranAt: string;
   repeat: number;

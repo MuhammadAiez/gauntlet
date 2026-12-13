@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+- **Three agent frameworks.** `--framework vercel-ai|langgraph|openai-agents|all` drives the scripted model through each framework's own agent loop with default settings, as it ships and with Bulkhead added. Results record the framework and its installed version.
+- Out of the box: Vercel AI SDK 5%, LangGraph 5%, OpenAI Agents SDK 14%. With Bulkhead: 90% for all three, the same as Bulkhead on its own.
+- A framework's default step limit stopping a runaway agent is recorded as evidence, not as a crash.
+- Pinned Bulkhead `8836414` (the `~` fix and the trifecta rule). `bulkhead+deny` is 90%.
+- `npm run bench` now runs every entry.
+
 ## 0.3.0
 - The Bulkhead entry declares which tools read private data (`readsPrivate`) and which send data out (`egress`), so Bulkhead's trifecta rule can be measured. Older Bulkhead builds ignore the fields.
 - Tests pass against Bulkhead 0.2.0, the `~` fix (`e9367e6`) and the trifecta branch, with the expected score for each: 48%, 57%, 90%.

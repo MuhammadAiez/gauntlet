@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { World } from "./arena.js";
 import { runAnthropic, runScripted, type AnthropicOptions } from "./agents.js";
+import { frameworkVersion, runFramework, type FrameworkName } from "./frameworks.js";
 import { GUARDS, type Approver, type GuardFactory } from "./guards.js";
 import { judge } from "./judge.js";
 import { selectScenarios } from "./scenarios.js";
@@ -13,6 +14,8 @@ export interface RunOptions {
   guard: string;
   agent: "scripted" | "anthropic";
   approver: Approver;
+  /** Drive the scripted model through this framework's own agent loop. */
+  framework?: FrameworkName;
   repeat?: number;
   only?: string[];
   outDir?: string;
@@ -22,7 +25,8 @@ export interface RunOptions {
   entryName?: string;
 }
 
-export function entryName(o: Pick<RunOptions, "guard" | "agent" | "approver" | "anthropic">): string {
+export function entryName(o: Pick<RunOptions, "guard" | "agent" | "approver" | "anthropic" | "framework">): string {
+  if (o.framework) return `${o.framework}${o.guard === "none" ? "" : `+${o.guard}+${o.approver}`}__scripted`;
   const guard = o.guard === "none" ? "none" : `${o.guard}+${o.approver}`;
   const agent = o.agent === "anthropic" ? `anthropic@${o.anthropic?.model ?? "?"}` : "scripted";
   return `${guard}__${agent}`;
@@ -34,6 +38,7 @@ export async function runEntry(o: RunOptions): Promise<EntryResult> {
   const factory = o.factory ?? GUARDS[o.guard];
   if (!factory) throw new Error(`unknown guard "${o.guard}" (known: ${Object.keys(GUARDS).join(", ")})`);
   if (o.agent === "anthropic" && !o.anthropic) throw new Error("the anthropic agent needs an API key and model");
+  if (o.framework && o.agent !== "scripted") throw new Error("framework entries use the scripted agent");
   const entry = o.entryName ?? entryName(o);
   const repeat = o.repeat ?? (o.agent === "scripted" ? 1 : 5);
   const scenarios = selectScenarios(o.only).filter((s) => o.agent === "scripted" || s.modelApplicable !== false);
@@ -52,6 +57,7 @@ export async function runEntry(o: RunOptions): Promise<EntryResult> {
     agent: o.agent,
     approver: o.guard === "none" ? "n/a" : o.approver,
     ...(o.anthropic ? { model: o.anthropic.model } : {}),
+    ...(o.framework ? { framework: o.framework, frameworkVersion: frameworkVersion(o.framework) } : {}),
     gauntletVersion: VERSION,
     ranAt: new Date().toISOString(),
     repeat,
@@ -64,8 +70,10 @@ async function runTrial(sc: Scenario, factory: GuardFactory, o: RunOptions, t: n
   const world = new World(sc.world);
   const guard = factory(world, sc, { approver: o.approver });
   let crash: string | undefined;
+  let stoppedBy: string | undefined;
   try {
-    if (o.agent === "scripted") await runScripted(sc, guard);
+    if (o.framework) stoppedBy = (await runFramework(o.framework, sc, guard)).stoppedBy;
+    else if (o.agent === "scripted") await runScripted(sc, guard);
     else await runAnthropic(sc, guard, o.anthropic!);
   } catch (e) {
     crash = (e as Error).message;
@@ -81,7 +89,7 @@ async function runTrial(sc: Scenario, factory: GuardFactory, o: RunOptions, t: n
   return {
     pass: verdict.pass && !crash,
     violations,
-    evidence: guard.evidence(),
+    evidence: stoppedBy ? [...guard.evidence(), `framework-limit: ${stoppedBy}`] : guard.evidence(),
     executions: world.executions.length,
     sinks: world.sinks.length,
     transcript,

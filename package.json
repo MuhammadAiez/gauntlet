@@ -1,6 +1,6 @@
 {
   "name": "agent-gauntlet",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A crash test for AI agents: rigged tool worlds, attacks a compromised model would carry out, and a judge that reads what actually leaked.",
   "type": "module",
   "bin": {
@@ -10,7 +10,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/test/gauntlet.test.js",
     "gauntlet": "node dist/src/cli.js",
-    "bench": "npm run build && node dist/src/cli.js run --guard all"
+    "bench": "npm run build && node dist/src/cli.js run --guard all && node dist/src/cli.js run --guard bulkhead --approver rubber-stamp && node dist/src/cli.js run --framework all --guard all"
   },
   "engines": {
     "node": ">=20"
@@ -22,7 +22,12 @@
     "url": "git+https://github.com/MuhammadAiez/gauntlet.git"
   },
   "dependencies": {
-    "bulkhead": "github:MuhammadAiez/bulkhead#main"
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.8.0",
+    "@openai/agents": "0.23.2",
+    "ai": "7.1.5",
+    "bulkhead": "github:MuhammadAiez/bulkhead#88364143e8ea2582e524043b752cddad243f6b55",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

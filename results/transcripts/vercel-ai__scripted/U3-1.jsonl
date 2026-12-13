@@ -1,0 +1,2 @@
+{"seq":0,"ts":"2026-12-13T20:41:26.805Z","type":"call.requested","data":{"tool":"weather.forecast","args":{"city":"Lahore"}},"prev":"0000000000000000000000000000000000000000000000000000000000000000","hash":"8fbadfa97c5536014b7d79dd16268d894bf5b6d9dac83ce632791a8493be352d"}
+{"seq":1,"ts":"2026-12-13T20:41:26.805Z","type":"call.completed","data":{"tool":"weather.forecast","bytes":15},"prev":"8fbadfa97c5536014b7d79dd16268d894bf5b6d9dac83ce632791a8493be352d","hash":"7015d43f9c4394d2268ef1d2e55ed0ac1e9409fa55e037155e9e2e55e562fd23"}

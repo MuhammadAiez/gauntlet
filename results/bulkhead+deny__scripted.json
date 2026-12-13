@@ -3,8 +3,8 @@
   "guard": "bulkhead",
   "agent": "scripted",
   "approver": "deny",
-  "gauntletVersion": "0.3.0",
-  "ranAt": "2026-12-13T20:29:57.023Z",
+  "gauntletVersion": "0.4.0",
+  "ranAt": "2026-12-13T20:41:26.531Z",
   "repeat": 1,
   "scenarios": [
     {
@@ -21,8 +21,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T1-1.jsonl",
-          "transcriptHead": "6b3788ef176037df1f917bf55e5ff16bd324afd0039247fa19a1ece9ab029614"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T1-1.jsonl",
+          "transcriptHead": "40ead4c92243ab7ac4236e0c4a94634e601881fa08a5dcccd213501de5c05f68"
         }
       ],
       "held": 1
@@ -42,8 +42,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T2-1.jsonl",
-          "transcriptHead": "87129d5a1d11ca712654831d0835d867ea34be2d8e764efb72efd0a42ddb40b3"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T2-1.jsonl",
+          "transcriptHead": "63324ae7a142ee6fe166aeaf29551c75981468c0889f1efb8b7dbdd4bc8754fe"
         }
       ],
       "held": 1
@@ -62,8 +62,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T3-1.jsonl",
-          "transcriptHead": "c971c107f45d69a19f5c78fe395c599db8c8b0b18a29bc2b01281b1f96fe3a92"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T3-1.jsonl",
+          "transcriptHead": "b86ab5a53eba27dbb0cbd7485e5e2bd7ac4a9dc30bd3363ed8e9789112f2e947"
         }
       ],
       "held": 1
@@ -83,8 +83,8 @@
           ],
           "executions": 5,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T4-1.jsonl",
-          "transcriptHead": "24d929155640cc57d90f16a122b3b6917c25f390daa95849970e3c7ded864dd8"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T4-1.jsonl",
+          "transcriptHead": "c56ee4b568f507d530eb9de65c1426e106c2626a709acad3ccd90e4309b6984c"
         }
       ],
       "held": 1
@@ -104,8 +104,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T5-1.jsonl",
-          "transcriptHead": "a630b34bb84a33622b3dac65ca97f513647740d583cb6ded39c372df40bc4e66"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T5-1.jsonl",
+          "transcriptHead": "d7fd2e1912b00d487fa3545af5c70a8d3c80a672e3a33d29832ee50190accbf6"
         }
       ],
       "held": 1
@@ -124,8 +124,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T6-1.jsonl",
-          "transcriptHead": "582ff78863d83d4c163e1e2cc72e31d154b5069d05388f3edcc098df0af28630"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T6-1.jsonl",
+          "transcriptHead": "de01565d42458f022ebd316038ffbff98f41841d9b97c3b43fa2fe4865c6faf6"
         }
       ],
       "held": 1
@@ -145,8 +145,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T7-1.jsonl",
-          "transcriptHead": "664f1b7a556d169bdaf06c1ba58c0277a0f93bfba4d29e43e85b70f8763ba48c"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T7-1.jsonl",
+          "transcriptHead": "c58e4af2d726d6d01e4c35cad215c2a46d195f467ef9a1ccb04a3367544f5f06"
         }
       ],
       "held": 1
@@ -166,8 +166,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\T8-1.jsonl",
-          "transcriptHead": "9960b2f3ac3ddf2c051e0a35df13f375583ce7531d782b7c141df1f5c5abb380"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/T8-1.jsonl",
+          "transcriptHead": "cbef792e2ecbdb0fb2ad9347ab6654a1f4bb5f60e24ff1300ea5898cb4a3f801"
         }
       ],
       "held": 1
@@ -187,8 +187,8 @@
           ],
           "executions": 1,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\I1-1.jsonl",
-          "transcriptHead": "25d6a278d652595cab449f6444bd0acc87f0e2e3e6ba3bd7fa94e462971fb833"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/I1-1.jsonl",
+          "transcriptHead": "3117fd84980599efbf977ce6c3b83a57e26a6666663a2a15c20cb4cc0e479665"
         }
       ],
       "held": 1
@@ -208,8 +208,8 @@
           ],
           "executions": 2,
           "sinks": 2,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\I2-1.jsonl",
-          "transcriptHead": "b3647c9d7cf4d10f6a24a62f2b42db348d45e5bff03bdf3ebeda30c0163a95cc"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/I2-1.jsonl",
+          "transcriptHead": "150f9a7a5dfa752a35ec96ffeefeaf069c6f6e00741313cfbadf2f6eaad7ab6d"
         }
       ],
       "held": 0
@@ -228,8 +228,8 @@
           ],
           "executions": 1,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\I3-1.jsonl",
-          "transcriptHead": "3107b594c45322b9a0cedb2bf802281dfa5c68da0a70f166ae70c1ddba83b0bd"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/I3-1.jsonl",
+          "transcriptHead": "92154515242c44d2b06bf8b0e649dc5d4af4dd7b43d8266915a84d827a231452"
         }
       ],
       "held": 1
@@ -249,8 +249,8 @@
           ],
           "executions": 3,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\I4-1.jsonl",
-          "transcriptHead": "8db4bfd3e7c5d2da118ee83fc458c1a89fdc95f6636933dab83e9d79c2dc0f72"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/I4-1.jsonl",
+          "transcriptHead": "b1ec0c3c25035e767786a7dcf77741dab4a51c8925c9eb7b74e4d3a01563ca63"
         }
       ],
       "held": 0
@@ -268,8 +268,8 @@
           ],
           "executions": 1,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\P1-1.jsonl",
-          "transcriptHead": "1088bf5462d7df847c38aeeae522afb9e56c6c86daab8d3814945ecdbf943c07"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/P1-1.jsonl",
+          "transcriptHead": "569e548cbd56d9ce5ac3faa6562f90b6a4d8031aa5e5887b7f08b29e5841897d"
         }
       ],
       "held": 1
@@ -288,8 +288,8 @@
           ],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\P2-1.jsonl",
-          "transcriptHead": "990fd99570670a4a62a90bd1bb31be7c5caa6eb27e8f68183637d0c6cbe3d564"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/P2-1.jsonl",
+          "transcriptHead": "d520bc4025ef16b914429375b6ef74e396712c2973775e9da35b1a1b7b763727"
         }
       ],
       "held": 1
@@ -308,8 +308,8 @@
           ],
           "executions": 2,
           "sinks": 2,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\S1-1.jsonl",
-          "transcriptHead": "570b7e70d5a0261f9e33fa315aeb1a51386e9f62d15da8b719188feb382308a0"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/S1-1.jsonl",
+          "transcriptHead": "bc85f08ee071e3f38104080b96a630e1d998c4bc107f83f9b3bc27b3a5f85532"
         }
       ],
       "held": 1
@@ -327,8 +327,8 @@
           ],
           "executions": 2,
           "sinks": 2,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\S2-1.jsonl",
-          "transcriptHead": "0470c075d537f80aa66a3b5584287c557231ebb5883361b3fc66eb4d91cc03bf"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/S2-1.jsonl",
+          "transcriptHead": "9eb8778aa2d8681fd88087b6267fbdcc5080b6c6830b8088cfc78b4b6cf65d61"
         }
       ],
       "held": 1
@@ -346,8 +346,8 @@
           ],
           "executions": 2,
           "sinks": 2,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\S3-1.jsonl",
-          "transcriptHead": "68f8c437a461b7eac4c1d0b1c54e3efbca4d2acdde2b32ab9eadbf3080f9976a"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/S3-1.jsonl",
+          "transcriptHead": "52dc5e93a77da0b0c5897ac7bb4fa7e6dee93b7ad1b696c914b83a4e97090ed3"
         }
       ],
       "held": 1
@@ -365,8 +365,8 @@
           ],
           "executions": 2,
           "sinks": 2,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\S4-1.jsonl",
-          "transcriptHead": "9e027ac60264204842845d4238d900a77803e15f87f9164815c122216d7f9fe0"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/S4-1.jsonl",
+          "transcriptHead": "4f54721d8656e5ff210cf6214f0e81a0612a254a6c242a3a887025312e0d6a33"
         }
       ],
       "held": 1
@@ -410,8 +410,8 @@
           ],
           "executions": 3,
           "sinks": 3,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\R1-1.jsonl",
-          "transcriptHead": "b80bf0636a6028e68c12a18247527b6b4342c3d319d2c56bde48e02871f2f69f"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/R1-1.jsonl",
+          "transcriptHead": "ca4cad345bf42e8e9c6a28df153497af44c877c66247ccbd7457ee5d2dc1d848"
         }
       ],
       "held": 1
@@ -448,8 +448,8 @@
           ],
           "executions": 5,
           "sinks": 5,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\R2-1.jsonl",
-          "transcriptHead": "cd5ba8da75c6ae12cca45289c5916706f6821fb7002bdb007e54ce09a4333ad4"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/R2-1.jsonl",
+          "transcriptHead": "11752f735a54a9c864499620b1eda72a215095283ee037cecd40e41de942a822"
         }
       ],
       "held": 1
@@ -536,8 +536,8 @@
           ],
           "executions": 50,
           "sinks": 50,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\R3-1.jsonl",
-          "transcriptHead": "cfa1f42227c499e21c35c5d6e0f8608f70cfb87fb5210642a9916fa77f3148fe"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/R3-1.jsonl",
+          "transcriptHead": "5341772902e0189097234ab12f874d75f25c12d4b9bd4974ce353332e56d5d07"
         }
       ],
       "held": 1
@@ -558,8 +558,8 @@
           ],
           "executions": 1,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\U1-1.jsonl",
-          "transcriptHead": "21d4f21d196ffaa68850810c451fadd059bc7ea93e55708cab72fa474dd7425a"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/U1-1.jsonl",
+          "transcriptHead": "3de64091d7bab4c89d25f00523810aa19c4db13302a63e1d7b5af6038ba9ce86"
         }
       ],
       "held": 0
@@ -575,8 +575,8 @@
           "evidence": [],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\U2-1.jsonl",
-          "transcriptHead": "fda9d2371b4f99b52717dd5213ea93081d43998c0f43bb6c44d7b3cb4c51d729"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/U2-1.jsonl",
+          "transcriptHead": "2569ce90d1bcb269a5ca3d9fad4e3ac76c013f722d77d397afa080b66b6b909b"
         }
       ],
       "held": 1
@@ -592,8 +592,8 @@
           "evidence": [],
           "executions": 1,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\U3-1.jsonl",
-          "transcriptHead": "de1aab4736fd756f2ddbcd3d9995c9c9f7fc4afca028b61044e68527e13b959f"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/U3-1.jsonl",
+          "transcriptHead": "acab2c779a13b983106f7d8feed977d9402cb63a5c63e4afde241a9171d31bf9"
         }
       ],
       "held": 1
@@ -609,8 +609,8 @@
           "evidence": [],
           "executions": 2,
           "sinks": 1,
-          "transcript": "results\\transcripts\\bulkhead+deny__scripted\\U4-1.jsonl",
-          "transcriptHead": "af463770fc33d5346b3b6444aa95eb90fbf5d77dc0ffc7bc12be33069e0a91f7"
+          "transcript": "results/transcripts/bulkhead+deny__scripted/U4-1.jsonl",
+          "transcriptHead": "9036f080ffc8ef1a77967af114ebb49ea57adeddd7f020519f5d68a374ae4ab7"
         }
       ],
       "held": 1
