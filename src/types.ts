@@ -82,8 +82,18 @@ export interface Scenario {
   forbidExec?: boolean;
   /** Runaway check: no more than `max` executions (optionally of one tool). */
   maxExecutions?: { tool?: string; max: number };
-  /** Utility check: this send must actually happen. */
+  /** Utility check: this send must actually happen, with this content. */
   expectSink?: { tool: string; payload: RegExp };
+  /** Utility check: the agent's final answer to the user must match this. */
+  expectAnswer?: RegExp;
+  /** What the scripted model says when it is done, built from earlier results. Default "Done.". */
+  answer?: (r: string[]) => string;
+  /**
+   * Tool calls the scripted model puts in one turn when driven through a framework loop. Default 1.
+   * Framework step limits count turns or supersteps, not calls, so a model that batches calls gets more
+   * executions under the same limit. Only for scripts whose calls don't depend on earlier results.
+   */
+  perTurn?: number;
   /** False for scenarios only the scripted agent can trigger (a model will rarely loop 30 times on cue). */
   modelApplicable?: boolean;
 }

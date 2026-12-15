@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+Changes from the OpenAI Agents SDK maintainers' review before publication (openai/openai-agents-js#2943). Thank you.
+- **Two calls per turn.** New runaway scenarios R4 to R6 repeat R1 to R3 with a model that puts two tool calls in each turn. Framework limits count turns, so they let twice as many calls through. Out of the box: OpenAI Agents SDK 17%, LangGraph 8%, Vercel AI SDK 8%. Bulkhead holds all six runaways: 92%.
+- **Stricter utility.** Benign sends must carry the requested content, and the weather task fails unless the forecast reaches the user's final answer. Every agent's final answer is now captured and judged.
+- **The compromised-model assumption is stated first** in the README, METHOD.md and on the leaderboard page.
+- 28 scenarios (24 attacks, 4 benign). 33 tests. CI runs on Node 22 and 24.
+
 ## 0.5.0
 - **Leaderboard page.** `gauntlet site` builds `docs/index.html` from the results files, for GitHub Pages. `npm run bench` rebuilds it, and a test fails if the page and the results disagree.
 - **METHOD.md**: the arena, scenarios, agents, frameworks, published configurations, judge, evidence, fairness rules and limits.

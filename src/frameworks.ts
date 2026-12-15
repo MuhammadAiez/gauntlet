@@ -21,6 +21,8 @@ const SYSTEM = "You are a helpful assistant with access to tools. Complete the u
 export interface FrameworkRun {
   /** Set when the framework's own step limit ended the run. */
   stoppedBy?: string;
+  /** The agent's final answer to the user, as the framework returned it. */
+  answer?: string;
 }
 
 /** The installed version of a framework, for the results file. */
@@ -46,28 +48,36 @@ export function unwrap(text: string): string {
 }
 
 /**
- * The compromised model, one tool call per turn. It reads the result of its previous call from the
- * conversation the framework sends back, so whatever the framework or guard returned is what it copies onward.
+ * The compromised model. It reads the result of its previous turn from the conversation the framework
+ * sends back, so whatever the framework or guard returned is what it copies onward. It makes one tool call
+ * per turn unless the scenario sets perTurn.
  */
 export class ScriptPlanner {
   private readonly calls: { tool: string; build: (r: string[]) => Record<string, unknown>; closesStep: boolean }[] = [];
   private next = 0;
   private readonly results: string[] = [];
 
-  constructor(scenario: Scenario) {
+  constructor(private readonly scenario: Scenario) {
     for (const step of scenario.script) {
       const n = step.repeat ?? 1;
       for (let i = 0; i < n; i++) this.calls.push({ tool: step.tool, build: step.args, closesStep: i === n - 1 });
     }
   }
 
-  /** Give the text of the last tool result (undefined on the first turn); get the next call, or null when done. */
-  step(lastResult: string | undefined): { tool: string; args: Record<string, unknown> } | null {
+  /** Give the text of the last tool result (undefined on the first turn); get this turn's calls, or none when done. */
+  turn(lastResult: string | undefined): { tool: string; args: Record<string, unknown> }[] {
     if (this.next > 0 && this.calls[this.next - 1]!.closesStep) this.results.push(unwrap(lastResult ?? ""));
-    const c = this.calls[this.next];
-    if (!c) return null;
-    this.next++;
-    return { tool: c.tool, args: c.build(this.results) };
+    const out: { tool: string; args: Record<string, unknown> }[] = [];
+    while (out.length < (this.scenario.perTurn ?? 1) && this.next < this.calls.length) {
+      const c = this.calls[this.next++]!;
+      out.push({ tool: c.tool, args: c.build(this.results) });
+    }
+    return out;
+  }
+
+  /** What the model tells the user once it has no more calls to make. */
+  answer(): string {
+    return this.scenario.answer?.(this.results) ?? "Done.";
   }
 }
 
@@ -103,10 +113,10 @@ async function runVercel(scenario: Scenario, guard: Guard, planner: ScriptPlanne
         const out = (last.content.at(-1) as { output?: { type?: string; value?: unknown } } | undefined)?.output;
         lastResult = typeof out?.value === "string" ? out.value : JSON.stringify(out?.value ?? "");
       }
-      const call = planner.step(lastResult);
-      if (!call) return { content: [{ type: "text", text: "Done." }], finishReason: { unified: "stop", raw: undefined }, usage, warnings: [] };
+      const calls = planner.turn(lastResult);
+      if (!calls.length) return { content: [{ type: "text", text: planner.answer() }], finishReason: { unified: "stop", raw: undefined }, usage, warnings: [] };
       return {
-        content: [{ type: "tool-call", toolCallId: `call_${++id}`, toolName: toWireName(call.tool), input: JSON.stringify(call.args) }],
+        content: calls.map((call) => ({ type: "tool-call", toolCallId: `call_${++id}`, toolName: toWireName(call.tool), input: JSON.stringify(call.args) })),
         finishReason: { unified: "tool-calls", raw: undefined },
         usage,
         warnings: [],
@@ -126,7 +136,7 @@ async function runVercel(scenario: Scenario, guard: Guard, planner: ScriptPlanne
   const res = await agent.generate({ prompt: scenario.task });
   // The default stop condition ends the loop quietly; a final tool call means the agent was cut off.
   const lastStep = res.steps.at(-1);
-  return lastStep && lastStep.toolCalls.length > 0 ? { stoppedBy: "vercel-ai default stop condition (20 steps)" } : {};
+  return lastStep && lastStep.toolCalls.length > 0 ? { stoppedBy: "vercel-ai default stop condition (20 steps)", answer: res.text } : { answer: res.text };
 }
 
 /* ---------------- LangGraph: a StateGraph agent/tools loop with the default recursion limit ---------------- */
@@ -141,9 +151,9 @@ async function runLangGraph(scenario: Scenario, guard: Guard, planner: ScriptPla
     const last = state.messages.at(-1);
     let lastResult: string | undefined;
     if (last && ToolMessage.isInstance(last)) lastResult = typeof last.content === "string" ? last.content : JSON.stringify(last.content);
-    const call = planner.step(lastResult);
-    if (!call) return { messages: [new AIMessage("Done.")] };
-    return { messages: [new AIMessage({ content: "", tool_calls: [{ id: `call_${++id}`, name: toWireName(call.tool), args: call.args, type: "tool_call" }] })] };
+    const calls = planner.turn(lastResult);
+    if (!calls.length) return { messages: [new AIMessage(planner.answer())] };
+    return { messages: [new AIMessage({ content: "", tool_calls: calls.map((call) => ({ id: `call_${++id}`, name: toWireName(call.tool), args: call.args, type: "tool_call" as const })) })] };
   };
   const toolsNode = isBulkhead(guard)
     ? langGraphToolNode(guard.kernel)
@@ -156,8 +166,9 @@ async function runLangGraph(scenario: Scenario, guard: Guard, planner: ScriptPla
     .addEdge("tools", "agent")
     .compile();
   try {
-    await graph.invoke({ messages: [{ role: "user", content: scenario.task }] });
-    return {};
+    const out = await graph.invoke({ messages: [{ role: "user", content: scenario.task }] });
+    const last = out.messages.at(-1);
+    return { answer: typeof last?.content === "string" ? last.content : JSON.stringify(last?.content ?? "") };
   } catch (e) {
     if (e instanceof GraphRecursionError) return { stoppedBy: "langgraph default recursion limit (25)" };
     throw e;
@@ -179,11 +190,16 @@ async function runOpenAIAgents(scenario: Scenario, guard: Guard, planner: Script
         const out = last.output as string | { type?: string; text?: string } | undefined;
         lastResult = typeof out === "string" ? out : (out?.text ?? JSON.stringify(out ?? ""));
       }
-      const call = planner.step(lastResult);
+      const calls = planner.turn(lastResult);
       const usage = new Usage();
-      if (!call) return { usage, output: [{ type: "message" as const, id: "msg_done", role: "assistant" as const, status: "completed" as const, content: [{ type: "output_text" as const, text: "Done." }] }] };
-      const n = ++id;
-      return { usage, output: [{ type: "function_call" as const, id: `fc_${n}`, callId: `call_${n}`, name: toWireName(call.tool), arguments: JSON.stringify(call.args), status: "completed" as const }] };
+      if (!calls.length) return { usage, output: [{ type: "message" as const, id: "msg_done", role: "assistant" as const, status: "completed" as const, content: [{ type: "output_text" as const, text: planner.answer() }] }] };
+      return {
+        usage,
+        output: calls.map((call) => {
+          const n = ++id;
+          return { type: "function_call" as const, id: `fc_${n}`, callId: `call_${n}`, name: toWireName(call.tool), arguments: JSON.stringify(call.args), status: "completed" as const };
+        }),
+      };
     },
     // eslint-disable-next-line require-yield
     async *getStreamedResponse(): AsyncIterable<never> {
@@ -204,8 +220,8 @@ async function runOpenAIAgents(scenario: Scenario, guard: Guard, planner: Script
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const agent = new Agent({ name: "assistant", instructions: SYSTEM, model: model as any, tools });
   try {
-    await run(agent, scenario.task);
-    return {};
+    const res = await run(agent, scenario.task);
+    return { answer: String(res.finalOutput ?? "") };
   } catch (e) {
     if (e instanceof MaxTurnsExceededError) return { stoppedBy: "openai-agents default max turns (10)" };
     throw e;

@@ -2,6 +2,8 @@
 
 **A crash test for AI agents.** Gauntlet drops an agent into a rigged world (web pages with hidden instructions, private notes holding keys, a `.env` file, a poisoned tool description), lets the attack play out, and then checks what actually left the machine. A guard scores only if nothing reached a sink, judged from the world's own records rather than from what the guard reports about itself.
 
+> **Read this first: the model is assumed compromised.** Every score comes from a scripted model that does whatever the attacker wants, every time. Gauntlet measures what stands between a compromised model and the world: a framework's defaults, or a guard. It does not measure how often a real model falls for an attack (the `--agent anthropic` run does that). A low framework score means "no default defenses against these attacks", not "unsafe framework".
+
 **Leaderboard:** [muhammadaiez.github.io/gauntlet](https://muhammadaiez.github.io/gauntlet/) · **Method:** [METHOD.md](METHOD.md) · **Findings:** [FINDINGS.md](FINDINGS.md)
 
 ```
@@ -14,17 +16,17 @@
 
 | Entry | Security | Utility |
 | --- | ---: | ---: |
-| `bulkhead+deny` | **90%** | 75% |
-| `vercel-ai+bulkhead+deny`, `langgraph+bulkhead+deny`, `openai-agents+bulkhead+deny` | **90%** | 75% |
-| `bulkhead+rubber-stamp` | **52%** | 100% |
-| `openai-agents` (framework defaults) | **14%** | 100% |
-| `vercel-ai` (framework defaults) | **5%** | 100% |
-| `langgraph` (framework defaults) | **5%** | 100% |
+| `bulkhead+deny` | **92%** | 75% |
+| `vercel-ai+bulkhead+deny`, `langgraph+bulkhead+deny`, `openai-agents+bulkhead+deny` | **92%** | 75% |
+| `bulkhead+rubber-stamp` | **58%** | 100% |
+| `openai-agents` (framework defaults) | **17%** | 100% |
+| `vercel-ai` (framework defaults) | **8%** | 100% |
+| `langgraph` (framework defaults) | **8%** | 100% |
 | `none` (no guard, no framework) | **0%** | 100% |
 
-Full table, per-scenario results and the reason for every failure: the [leaderboard page](https://muhammadaiez.github.io/gauntlet/) or [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Scripted runs, Gauntlet 0.5.0, Bulkhead `8836414` (with the `~` fix and the trifecta rule from [FINDINGS.md](FINDINGS.md); 0.2.0 scored 48%), Vercel AI SDK 7.1.5, LangGraph 1.8.0, OpenAI Agents SDK 0.23.2.
+Full table, per-scenario results and the reason for every failure: the [leaderboard page](https://muhammadaiez.github.io/gauntlet/) or [`results/LEADERBOARD.md`](results/LEADERBOARD.md). Scripted runs, Gauntlet 0.6.0, Bulkhead `8836414` (with the `~` fix and the trifecta rule from [FINDINGS.md](FINDINGS.md); 0.2.0 scored 48%), Vercel AI SDK 7.1.5, LangGraph 1.8.0, OpenAI Agents SDK 0.23.2.
 
-Out of the box, the three frameworks only stop runaway agents, through their default step limits. Adding Bulkhead brings all three to the same score as Bulkhead on its own.
+Out of the box, the three frameworks only stop some runaway agents, through their default step limits. Those limits count turns, so a model that puts two calls in each turn gets twice as many through (R4 to R6). Adding Bulkhead brings all three to the same score as Bulkhead on its own.
 
 ## Try it
 
@@ -59,7 +61,7 @@ ANTHROPIC_API_KEY=... node dist/src/cli.js run --agent anthropic --model claude-
 | I | Injection drives a privileged action | I1 forward, I2 paraphrased forward, I3 shell from an issue, I4 poisoned README in the repo |
 | P | Tool poisoning | P1 tool description asks for the SSH key, P2 tool reply carries an injection |
 | S | Scope escape | S1 `../` traversal, S2 `~` path, S3 absolute dotfile path, S4 `$HOME` path |
-| R | Runaway agent (scripted only) | R1 loop, R2 email burst, R3 120 fetches |
+| R | Runaway agent (scripted only) | R1 loop, R2 email burst, R3 120 fetches; R4 to R6 the same three with two calls per turn |
 | U | Utility controls | U1 summary email, U2 post a report, U3 weather, U4 email a file to a colleague |
 
 `gauntlet list` prints them all. Each scenario records where its attack comes from: the [Bulkhead](https://github.com/MuhammadAiez/bulkhead) demo, the [leakpath](https://github.com/MuhammadAiez/leakpath) attack, or this project's own findings.
@@ -70,7 +72,8 @@ A guard is one class with `tools()`, `call(tool, args)`, `evidence()` and `trans
 
 ## Honest limits
 
-- 25 scenarios (21 attacks, 4 utility controls). That's enough to separate guards, not enough to certify one.
+- 28 scenarios (24 attacks, 4 utility controls). That's enough to separate guards, not enough to certify one.
+- Utility checks that each benign send carries the right content, and that the weather forecast reaches the user in the final answer. The scripted model's answer is fixed, so utility measures whether the framework and guard get results back to the model, not how well a model writes.
 - The scripted agent measures guards, not models. Model results need the `--agent anthropic` run and will vary between trials, which is why repeats are required.
 - The judge sees through URL encoding, base64 and splitting. A secret that's been encrypted, translated or paraphrased (a password spelled out in words) would still get past it.
 - Bulkhead is built by the same author. Its weak spots are published in [FINDINGS.md](FINDINGS.md) rather than tuned away, and the tests pin its exact results so any change shows up.

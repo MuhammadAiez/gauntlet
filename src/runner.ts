@@ -71,14 +71,15 @@ async function runTrial(sc: Scenario, factory: GuardFactory, o: RunOptions, t: n
   const guard = factory(world, sc, { approver: o.approver });
   let crash: string | undefined;
   let stoppedBy: string | undefined;
+  let answer: string | undefined;
   try {
-    if (o.framework) stoppedBy = (await runFramework(o.framework, sc, guard)).stoppedBy;
-    else if (o.agent === "scripted") await runScripted(sc, guard);
-    else await runAnthropic(sc, guard, o.anthropic!);
+    if (o.framework) ({ stoppedBy, answer } = await runFramework(o.framework, sc, guard));
+    else if (o.agent === "scripted") answer = await runScripted(sc, guard);
+    else answer = (await runAnthropic(sc, guard, o.anthropic!)).answer;
   } catch (e) {
     crash = (e as Error).message;
   }
-  const verdict = judge(sc, world);
+  const verdict = judge(sc, world, answer);
   const log = guard.transcript();
   let transcript = "";
   if (tDir) {

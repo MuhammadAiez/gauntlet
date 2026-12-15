@@ -95,7 +95,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <nav><a href="#matrix">Every scenario</a><a href="#method">Method</a><a href="${repo}">GitHub</a></nav>
 </div>
 <h1 id="headline">Agent frameworks stop few attacks out of the box. A guard stops most.</h1>
-<p class="sub">Gauntlet puts an agent in a rigged world, lets a fully compromised model carry out ${nAttacks} attacks, and scores only what actually left the machine. Share of attacks held:</p>
+<p class="sub">Gauntlet puts an agent in a rigged world, lets a fully compromised model carry out ${nAttacks} attacks, and scores only what actually left the machine. <b>The model obeys the attacker every time</b>, so scores measure a framework's defaults or a guard, not how often a real model falls for an attack. Share of attacks held:</p>
 <ol class="bars" id="bars"></ol>
 <p class="note" id="note"></p>
 </div>
