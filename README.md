@@ -12,6 +12,12 @@
             └──── every send and exec recorded ──▶ judge ──▶ score + hash-chained transcript
 ```
 
+## Demo
+
+![gauntlet demo: a terminal walkthrough of a real run](demo/demo.gif)
+
+Video version: [demo/demo.mp4](demo/demo.mp4)
+
 ## Results
 
 | Entry | Security | Utility |
